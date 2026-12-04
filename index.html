@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0876b9">
+<meta name="description" content="Demo escolar inspirada en EspazoAbalar">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Abalar Escolar · Demo</title>
+<style>
+:root{--blue:#0876b9;--blue2:#0568a8;--ink:#17212b;--muted:#87939d;--bg:#f1f5f8;--line:#e1e8ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#login{min-height:100svh;background:var(--blue);color:white;display:flex;flex-direction:column;align-items:center;padding:12vh 24px 36px}
+.brand{font-size:clamp(28px,7vw,42px);font-weight:300;letter-spacing:-1.5px;margin:12px 0 42px}.brand b{font-weight:750}
+.steps{display:flex;align-items:center;gap:12px;width:min(440px,100%);margin-bottom:54px}.step{display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;font-size:14px}.circle{width:44px;height:44px;border:1.5px solid white;border-radius:50%;display:grid;place-items:center;font-size:21px}.step.active .circle{background:white;color:var(--blue)}.rule{height:2px;background:#c5e3f5;flex:1}
+.loginbox{width:min(440px,100%)}.loginbox h1{font-size:24px;font-weight:400;margin-bottom:26px}.loginbox input{width:100%;padding:15px 8px;border:0;border-bottom:2px solid white;background:transparent;color:white;font-size:19px;outline:none;margin:5px 0 18px}.loginbox input::placeholder{color:#b9d9ed}.loginbox button{width:100%;padding:14px;border:2px solid white;border-radius:6px;color:white;background:transparent;font-size:19px}.loginbox button:active{background:#ffffff22}.login-note{text-align:center;line-height:1.5;margin-top:42px;font-size:14px;color:#e3f3fc}.login-note a{display:block;color:white;margin-top:16px;text-decoration:underline}
+#app{min-height:100svh}.topbar{height:62px;background:var(--blue);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 7px #0002}.topbrand{font-size:21px;font-weight:300}.topbrand b{font-weight:750}.menu-btn{border:0;background:transparent;color:white;font-size:26px;padding:5px 10px}.profile{background:var(--blue2);color:white;padding:16px 20px;display:flex;align-items:center;gap:13px}.avatar{width:46px;height:46px;border-radius:50%;background:#e8f4fb;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:700}.profile strong{display:block;font-size:17px}.profile small{opacity:.85}
+.layout{display:flex;min-height:calc(100svh - 62px)}nav{width:250px;background:white;border-right:1px solid var(--line);padding:10px 0;flex-shrink:0}nav button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;border:0;background:white;text-align:left;color:#26323a;font-size:15px}nav button .ico{width:23px;text-align:center;font-size:18px;color:#65737d}nav button.active,nav button:hover{background:#eaf5fb;color:var(--blue);font-weight:600}
+main{width:100%;max-width:1050px;margin:0 auto;padding:24px 24px 54px}.welcome{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}.welcome h1{margin:0 0 7px;font-size:25px}.welcome p{color:var(--muted);margin:0}.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}.panelhead{background:var(--blue);color:white;padding:17px 20px;text-align:center}.panelhead h2{margin:0;font-size:24px;font-weight:500}.panelhead p{margin:5px 0 0;color:#d9effc}.days{display:flex;justify-content:space-around;margin-top:20px}.days button{background:transparent;color:white;border:0;font-size:17px;padding:8px 13px 10px;min-width:42px}.days button.selected{font-weight:800;border-bottom:3px solid white}
+.lesson{display:grid;grid-template-columns:78px 18px 1fr;gap:13px;padding:19px 22px;position:relative}.lesson+.lesson{padding-top:12px}.time{text-align:right;font-size:18px;font-weight:600}.time small{display:block;color:var(--muted);font-size:15px;font-weight:400;margin-top:4px}.dot{width:12px;height:12px;border-radius:50%;background:#98a3ab;margin-top:7px;position:relative}.dot:after{content:"";position:absolute;top:10px;left:5px;width:2px;height:calc(100% + 50px);background:#c2cbd1}.lesson:last-child .dot:after{display:none}.subject{font-size:18px;font-weight:600;line-height:1.3}.teacher{color:var(--muted);margin-top:5px;font-size:15px}.empty{padding:35px 20px;text-align:center;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:14px;background:#f8fafb;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap;border:1px solid #d5e0e7;background:white;border-radius:20px;padding:9px 14px;color:#53616a}.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.status{padding:28px 18px;text-align:center;color:#66737d;font-size:16px}.status .symbol{font-size:28px;margin-bottom:8px}
+.notice{padding:22px}.notice .date{font-size:13px;color:var(--muted);margin-bottom:8px}.notice h3{margin:0 0 10px;font-size:19px}.notice p{line-height:1.55;margin:0;color:#45515a}
+.info-row{padding:17px 20px;border-bottom:1px solid var(--line)}.info-row:last-child{border-bottom:0}.info-row small{display:block;color:var(--muted);margin-bottom:5px}.info-row strong{font-size:16px}
+.badge{display:inline-block;background:#fff0d9;color:#9b6412;border-radius:20px;padding:4px 9px;font-size:12px;margin-left:7px}
+.footer{text-align:center;color:#9aa5ac;font-size:12px;padding:20px}
+.overlay{display:none}
+@media(max-width:720px){.layout{display:block}nav{display:none;position:fixed;z-index:10;top:62px;bottom:0;left:0;width:min(82vw,300px);box-shadow:8px 0 28px #0002;overflow:auto}nav.open{display:block}.overlay.show{display:block;position:fixed;inset:62px 0 0;background:#0005;z-index:9}main{padding:15px 12px 40px}.welcome{padding:18px}.lesson{grid-template-columns:66px 14px 1fr;gap:10px;padding:16px 12px}.time{font-size:16px}.time small{font-size:13px}.subject{font-size:16px}.teacher{font-size:14px}.panelhead h2{font-size:22px}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="brand">◉ espazo<b>Abalar</b></div>
+  <div class="steps"><div class="step active"><div class="circle">☎</div>Teléfono</div><div class="rule"></div><div class="step"><div class="circle">⌕</div>Código</div><div class="rule"></div><div class="step"><div class="circle">♙</div>Contrasinal</div></div>
+  <div class="loginbox">
+    <h1 id="loginTitle">Escriba o teléfono aquí</h1>
+    <input id="phone" inputmode="tel" placeholder="Teléfono" aria-label="Teléfono">
+    <input id="code" inputmode="numeric" placeholder="Código de demostración (123456)" aria-label="Código" class="hidden">
+    <input id="password" type="password" placeholder="Contrasinal" aria-label="Contrasinal" class="hidden">
+    <button id="loginBtn">Enviar</button>
+    <p id="loginError" style="color:#ffe0e0;min-height:20px"></p>
+  </div>
+  <div class="login-note">Demo visual independente, non conectada ao sistema oficial Abalar.<a href="#" onclick="alert('Esta demo non recolle nin envía datos persoais.')">Protección de datos persoais</a></div>
+</section>
+<section id="app" class="hidden">
+<header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button><div class="topbrand">espazo<b>Abalar</b></div><div style="width:38px"></div></header>
+<div class="profile"><div class="avatar">A</div><div><strong>Antón</strong><small>1.º Ciclo Medio de Laboratorio</small></div></div>
+<div class="layout">
+<nav id="nav">
+<button class="active" data-page="horario"><span class="ico">◷</span>Horario</button>
+<button data-page="notas"><span class="ico">▤</span>Notas</button>
+<button data-page="faltas"><span class="ico">▣</span>Faltas</button>
+<button data-page="avisos"><span class="ico">♧</span>Avisos e incidencias</button>
+<button data-page="centro"><span class="ico">◎</span>O centro</button>
+<button data-page="mensaxeria"><span class="ico">✉</span>Mensaxería</button>
+<button data-page="titorias"><span class="ico">☏</span>Titorías</button>
+<button data-page="documentos"><span class="ico">▧</span>Descarga documentos</button>
+</nav><div class="overlay" id="overlay"></div>
+<main id="content"></main>
+</div>
+<div class="footer">Demo non oficial · Abalar Escolar</div>
+</section>
+<script>
+const days = {
+"Lunes":[
+["08:30","09:20","Inglés profesional (GM)","Fernando García Casal"],
+["09:20","10:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["10:30","11:20","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["11:20","12:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["12:30","13:20","Química aplicada","Anhaí González Díaz"],
+["13:20","14:10","Química aplicada","Anhaí González Díaz"],
+["16:00","16:50","Pruebas fisicoquímicas","Rocío Pérez Porto"],
+["16:50","17:40","Pruebas fisicoquímicas","Rocío Pérez Porto"]],
+"Martes":[
+["08:30","09:20","Seguridad y prevención en el laboratorio","Marta López Varela"],
+["09:20","10:10","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["10:30","11:20","Itinerario personal para la empleabilidad","Marta López Varela"],
+["11:20","12:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["12:30","13:20","Química aplicada","Anhaí González Díaz"],
+["13:20","14:10","Química aplicada","Anhaí González Díaz"],
+["16:00","16:50","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["16:50","17:40","Seguridad y prevención en el laboratorio","Marta López Varela"]],
+"Miércoles":[
+["08:30","09:20","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["09:20","10:10","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["10:30","11:20","Seguridad y prevención en el laboratorio","Marta López Varela"],
+["11:20","12:10","Itinerario personal para la empleabilidad","Marta López Varela"],
+["12:30","13:20","Pruebas fisicoquímicas","Rocío Pérez Porto"],
+["13:20","14:10","Pruebas fisicoquímicas","Rocío Pérez Porto"]],
+"Jueves":[
+["08:30","09:20","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["09:20","10:10","Química aplicada","Anhaí González Díaz"],
+["10:30","11:20","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["11:20","12:10","Seguridad y prevención en el laboratorio","Marta López Varela"],
+["12:30","13:20","Itinerario personal para la empleabilidad","Marta López Varela"],
+["13:20","14:10","Inglés profesional (GM)","Fernando García Casal"]],
+"Viernes":[
+["08:30","09:20","Seguridad y prevención en el laboratorio","Marta López Varela"],
+["09:20","10:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],
+["10:30","11:20","Pruebas fisicoquímicas","Rocío Pérez Porto"],
+["11:20","12:10","Almacenamiento y distribución en el laboratorio","Diego Fernández Rivas"],
+["12:30","13:20","Itinerario personal para la empleabilidad","Marta López Varela"],
+["13:20","14:10","Inglés profesional (GM)","Fernando García Casal"]]
+};
+let selectedDay="Lunes";
+const content=document.getElementById("content");
+function renderSchedule(){
+ content.innerHTML=`<section class="panel"><div class="panelhead"><h2>Horario</h2><p>Antón · ${selectedDay}</p><div class="days">${Object.keys(days).map(d=>`<button class="${d===selectedDay?'selected':''}" data-day="${d}">${({Lunes:'L',Martes:'M',Miércoles:'X',Jueves:'J',Viernes:'V'})[d]}</button>`).join('')}</div></div><div>${days[selectedDay].map(x=>`<div class="lesson"><div class="time">${x[0]}<small>${x[1]}</small></div><div class="dot"></div><div><div class="subject">${x[2]}</div><div class="teacher">${x[3]}</div></div></div>`).join('')}</div></section>`;
+ content.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selectedDay=b.dataset.day;renderSchedule()});
+}
+function render(page){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="horario"){renderSchedule();return}
+ if(page==="notas"){content.innerHTML=`<section class="panel"><div class="panelhead"><h2>Notas</h2><p>Antón · Curso académico</p></div><div class="tabs" id="gradeTabs">${["1.º trimestre","2.º trimestre","3.º trimestre","Ordinaria","Extraordinaria"].map((x,i)=>`<button class="${i===0?'active':''}" data-tab="${i}">${x}</button>`).join('')}</div><div class="status"><div class="symbol">▤</div><strong>Aún no han sido publicadas por el centro</strong><p>As cualificacións estarán dispoñibles cando o centro as publique.</p></div></section>`;
+ content.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{content.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b))});return}
+ if(page==="faltas"){content.innerHTML=`<section class="panel"><div class="panelhead"><h2>Faltas de asistencia</h2><p>Antón · Rexistro de faltas</p></div><div class="notice"><div class="date">Luns, 17/11/2025 <span class="badge">Non xustificada</span></div><h3>08:30–09:20 · Inglés profesional (GM)</h3><p>Profesor: Fernando García Casal</p></div><div class="info-row"><small>Mesma data · Luns, 17/11/2025</small><strong>09:20–10:10 · Muestreo y operaciones unitarias de laboratorio</strong><p class="teacher">Cecilia Vigo Sueiras · <span class="badge">Non xustificada</span></p></div><div class="notice"><div class="date">Luns, 27/10/2025 <span class="badge">Non xustificada</span></div><h3>12:30–13:20 · Química aplicada</h3><p>Profesora: Anhaí González Díaz</p></div><div class="info-row"><small>Mesma data · Luns, 27/10/2025</small><strong>13:20–14:10 · Química aplicada</strong><p class="teacher">Anhaí González Díaz · <span class="badge">Non xustificada</span></p></div></section>`;return}
+ if(page==="avisos"){content.innerHTML=`<section class="panel"><div class="panelhead"><h2>Avisos e incidencias</h2><p>Comunicados do centro</p></div><article class="notice"><div class="date">Comunicado xeral · Dirección do centro</div><h3>Uso adecuado das instalacións</h3><p>O equipo directivo lembra a todo o alumnado a importancia de facer un uso responsable dos baños e do resto das instalacións do centro. Detectáronse situacións de uso inadecuado e incidencias que afectan á limpeza, á conservación e ao benestar de toda a comunidade educativa. Pedimos colaboración, respecto polas instalacións e que calquera problema se comunique ao profesorado. Grazas pola vosa colaboración.</p></article></section>`;return}
+ if(page==="centro"){content.innerHTML=`<section class="panel"><div class="panelhead"><h2>O centro</h2><p>Información do centro educativo</p></div><div class="info-row"><small>Nome do centro</small><strong>IES Concepción Arenal</strong></div><div class="info-row"><small>Enderezo</small><strong>Rúa Cuntis, s/n, 15403 Ferrol, A Coruña</strong></div><div class="info-row"><small>Localidade</small><strong>Ferrol · A Coruña</strong></div></section>`;return}
+ const titles={mensaxeria:"Mensaxería",titorias:"Titorías",documentos:"Descarga documentos"};
+ content.innerHTML=`<section class="panel"><div class="panelhead"><h2>${titles[page]}</h2></div><div class="status"><div class="symbol">ⓘ</div>Este apartado está dispoñible como demostración visual.</div></section>`;
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{render(b.dataset.page);document.getElementById("nav").classList.remove("open");document.getElementById("overlay").classList.remove("show")}));
+document.getElementById("menuBtn").onclick=()=>{document.getElementById("nav").classList.toggle("open");document.getElementById("overlay").classList.toggle("show")};
+document.getElementById("overlay").onclick=()=>{document.getElementById("nav").classList.remove("open");document.getElementById("overlay").classList.remove("show")};
+let loginStep=1;
+const phoneInput=document.getElementById("phone");
+const codeInput=document.getElementById("code");
+const passInput=document.getElementById("password");
+const loginTitle=document.getElementById("loginTitle");
+const loginButton=document.getElementById("loginBtn");
+const loginError=document.getElementById("loginError");
+loginButton.onclick=()=>{
+ if(loginStep===1){
+   if(phoneInput.value.trim().length<6){loginError.textContent="Introduce un teléfono válido para continuar.";return}
+   phoneInput.classList.add("hidden");codeInput.classList.remove("hidden");
+   loginTitle.textContent="Introduza o código de acceso";
+   loginStep=2;loginError.textContent="Código de demostración: 123456";return;
+ }
+ if(loginStep===2){
+   if(codeInput.value.trim()!=="123456"){loginError.textContent="Código incorrecto. Para esta demo utiliza 123456.";return}
+   codeInput.classList.add("hidden");passInput.classList.remove("hidden");
+   loginTitle.textContent="Introduza o contrasinal";
+   loginStep=3;loginError.textContent="";loginButton.textContent="Iniciar sesión";return;
+ }
+ if(!passInput.value){loginError.textContent="Introduce cualquier contraseña para entrar en la demo.";return}
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ render("horario");
+};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
